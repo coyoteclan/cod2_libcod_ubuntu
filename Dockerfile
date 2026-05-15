@@ -7,12 +7,12 @@ RUN dpkg --add-architecture i386 \
     && apt install -y curl ca-certificates libspeex1:i386 libmysqlclient21:i386 ffmpeg libstdc++5:i386 \
     && adduser --disabled-password --home /home/container container
 
+COPY ./entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 USER container
 ENV USER=container HOME=/home/container
 
 WORKDIR /home/container
-
-COPY ./entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
 
 CMD ["/bin/bash", "/entrypoint.sh"]
