@@ -1,0 +1,18 @@
+FROM ubuntu:noble
+
+LABEL maintainer="Kazam <kazam0180@discord>"
+
+RUN dpkg --add-architecture i386 \
+    && apt update && apt upgrade -y \
+    && apt install -y curl ca-certificates libspeex1:i386 libmysqlclient21:i386 ffmpeg libstdc++5:i386 \
+    && adduser --disabled-password --home /home/container container
+
+USER container
+ENV USER=container HOME=/home/container
+
+WORKDIR /home/container
+
+COPY ./entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+CMD ["/bin/bash", "/entrypoint.sh"]
