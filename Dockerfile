@@ -7,7 +7,8 @@ RUN dpkg --add-architecture i386 \
     && apt install -y curl ca-certificates libspeex1:i386 libmysqlclient21:i386 ffmpeg libstdc++5:i386 \
     && adduser --disabled-password --home /home/container container
 
-RUN chmod +x serverfiles.sh && ./serverfiles.sh
+COPY ./serverfiles.sh /serverfiles.sh
+RUN chmod +x /serverfiles.sh && /serverfiles.sh
 
 COPY ./entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
